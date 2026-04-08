@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Untuk Kamu 🤍</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Inter:wght@400;700;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #f8edeb;
+      --accent: #ff758f;
+      --black: #1a1a1a;
+      --white: #ffffff;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: var(--bg);
+      font-family: 'Inter', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      width: 300px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      display: none;
+    }
+
+    .active {
+      display: block;
+    }
+
+    .msg-text {
+      min-height: 80px;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: var(--accent);
+      color: white;
+      cursor: pointer;
+    }
+
+    .blocks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .block {
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: white;
+      border: 2px solid black;
+      cursor: pointer;
+    }
+
+    .block.sel {
+      background: var(--accent);
+      color: white;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container active" id="stageMsg">
+    <div id="typewriter" class="msg-text"></div>
+    <button onclick="flow()" id="nextBtn" style="display:none">Lanjut</button>
+  </div>
+
+  <div class="container" id="game1">
+    <p>Susun kata: <b>KUAT</b></p>
+    <div class="blocks">
+      <div class="block" onclick="sel(this)">K</div>
+      <div class="block" onclick="sel(this)">U</div>
+      <div class="block" onclick="sel(this)">A</div>
+      <div class="block" onclick="sel(this)">T</div>
+    </div>
+    <p id="p-stat"></p>
+  </div>
+
+  <div class="container" id="finalStage">
+    <p>Kamu pasti bisa lewatin semuanya 🤍</p>
+    <button onclick="finish()">Iya, aku kuat</button>
+  </div>
+
+  <script>
+    let step = 0;
+
+    const messages = [
+      "Hai...",
+      "Aku tau sekarang semuanya udah beda.",
+      "Mungkin sekarang aku bukan siapa-siapa lagi buat kamu.",
+      "Tapi jujur aja...",
+      "Aku masih peduli sama kamu.",
+      "Aku denger kamu lagi capek akhir-akhir ini.",
+      "Tolong jangan terlalu keras sama diri sendiri ya.",
+      "Kamu itu lebih kuat dari yang kamu kira."
+    ];
+
+    function type() {
+      let t = messages[step];
+      let i = 0;
+      let el = document.getElementById("typewriter");
+      el.innerHTML = "";
+      document.getElementById("nextBtn").style.display = "none";
+
+      let timer = setInterval(() => {
+        el.innerHTML += t.charAt(i);
+        i++;
+        if (i >= t.length) {
+          clearInterval(timer);
+          document.getElementById("nextBtn").style.display = "block";
+        }
+      }, 40);
+    }
+
+    function flow() {
+      step++;
+      if (step < messages.length) {
+        type();
+      } else {
+        document.getElementById("stageMsg").classList.remove("active");
+        document.getElementById("game1").classList.add("active");
+      }
+    }
+
+    type();
+
+    let word = "";
+    function sel(e) {
+      if (e.classList.contains('sel')) return;
+      e.classList.add('sel');
+      word += e.innerText;
+      document.getElementById("p-stat").innerText = word;
+
+      if (word === "KUAT") {
+        setTimeout(() => {
+          document.getElementById("game1").classList.remove("active");
+          document.getElementById("finalStage").classList.add("active");
+        }, 500);
+      } else if (word.length === 4) {
+        alert("Hehe coba lagi ya");
+        word = "";
+        document.querySelectorAll('.block').forEach(b => b.classList.remove('sel'));
+        document.getElementById("p-stat").innerText = "";
+      }
+    }
+
+    function finish() {
+      confetti({ particleCount: 150, spread: 70 });
+      document.getElementById("finalStage").innerHTML = `
+    <h3>Jaga diri kamu ya 🤍</h3>
+    <p>
+    Walaupun kita udah gak sama lagi,<br><br>
+    aku tetap berharap kamu bahagia.<br><br>
+    Aku mungkin udah gak di samping kamu,<br>
+    tapi aku masih doain yang terbaik buat kamu.
+    </p>
+  `;
+    }
+  </script>
+
+</body>
+
+</html>
